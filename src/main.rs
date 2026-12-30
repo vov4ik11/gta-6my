@@ -1,4 +1,5 @@
 use bevy::prelude::*;
+use bevy::window::WindowResolution;
 
 #[derive(Component)]
 struct PlayerCar {
@@ -10,7 +11,7 @@ fn main() {
         .add_plugins(DefaultPlugins.set(WindowPlugin {
             primary_window: Some(Window {
                 title: "Liberty Rust // Native Prototype".into(),
-                resolution: (1280., 720.).into(),
+                resolution: WindowResolution::new(1280.0, 720.0),
                 ..default()
             }),
             ..default()
@@ -44,8 +45,8 @@ fn setup(
         perceptual_roughness: 0.8,
         ..default()
     });
-    for i in -3..=3 {
-        for j in -3..=3 {
+    for i in -3_i32..=3 {
+        for j in -3_i32..=3 {
             if i == 0 || j == 0 {
                 continue;
             }
